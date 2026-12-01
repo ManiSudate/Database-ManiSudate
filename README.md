@@ -47,17 +47,6 @@ Lo script include già i dati di partenza:
  
 Serve MySQL o MariaDB (ad esempio tramite XAMPP).
  
-**phpMyAdmin**
-1. Avvia Apache e MySQL dal pannello di XAMPP e apri `localhost/phpmyadmin`.
-2. Dalla home (senza selezionare database) apri la scheda **SQL**.
-3. Incolla il contenuto di `gestione_eventi.sql` ed esegui.
-**Terminale**
-```bash
-mysql -u root -p < gestione_eventi/gestione_eventi.sql
-```
- 
-Lo script parte con `DROP DATABASE IF EXISTS`: se esiste già un database con lo stesso nome viene sostituito, quindi attenzione se contiene dati tuoi.
- 
 ## 💾 Dump e import
  
 Comandi da terminale. Su XAMPP (Windows) usa il prompt dei comandi (**cmd**) nella cartella `C:\xampp\mysql\bin`, oppure il percorso completo di `mysqldump.exe` e `mysql.exe`.
