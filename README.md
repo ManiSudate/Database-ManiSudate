@@ -58,6 +58,55 @@ mysql -u root -p < gestione_eventi/gestione_eventi.sql
  
 Lo script parte con `DROP DATABASE IF EXISTS`: se esiste già un database con lo stesso nome viene sostituito, quindi attenzione se contiene dati tuoi.
  
+## 💾 Dump e import
+ 
+Comandi da terminale. Su XAMPP (Windows) usa il prompt dei comandi (**cmd**) nella cartella `C:\xampp\mysql\bin`, oppure il percorso completo di `mysqldump.exe` e `mysql.exe`.
+ 
+### Dump (esportare)
+ 
+```bash
+# Solo il database
+mysqldump -u root -p gestione_eventi > gestione_eventi.sql
+ 
+# Con CREATE DATABASE e USE inclusi (consigliato per ricrearlo su un altro PC)
+mysqldump -u root -p --databases gestione_eventi > gestione_eventi.sql
+ 
+# Più database, oppure tutti
+mysqldump -u root -p --databases db1 db2 > backup.sql
+mysqldump -u root -p --all-databases > backup_completo.sql
+ 
+# Solo la struttura (senza dati) oppure solo i dati
+mysqldump -u root -p --no-data gestione_eventi > struttura.sql
+mysqldump -u root -p --no-create-info gestione_eventi > dati.sql
+```
+ 
+### Import (inserire)
+ 
+```bash
+# Il file contiene già CREATE DATABASE (dump con --databases o script della repo)
+mysql -u root -p < gestione_eventi.sql
+ 
+# Il file contiene solo le tabelle: prima crea il database, poi importa
+mysql -u root -p -e "CREATE DATABASE gestione_eventi CHARACTER SET utf8mb4"
+mysql -u root -p gestione_eventi < gestione_eventi.sql
+```
+ 
+Da dentro la console MySQL:
+ 
+```sql
+SOURCE C:/percorso/gestione_eventi.sql;
+```
+ 
+### Note
+ 
+- Su XAMPP la password di `root` è vuota di default: alla richiesta `Enter password:` premi Invio.
+- In **PowerShell** gli operatori `>` e `<` possono dare problemi (file in UTF-16, `<` non supportato). Usa cmd, oppure:
+```powershell
+mysqldump -u root -p --databases gestione_eventi --result-file=gestione_eventi.sql
+Get-Content gestione_eventi.sql | mysql -u root -p
+```
+- Se importi un file con `DROP DATABASE` (come gli script di questa repo) il database esistente viene cancellato e ricreato: fai prima un dump se contiene dati da conservare.
+- Con **phpMyAdmin**: per esportare vai sul database → **Esporta** → **Esegui**; per importare vai su **Importa** → scegli il file → **Esegui**.
 ## 🗂️ Struttura della repo
  
 ```
