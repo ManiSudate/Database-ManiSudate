@@ -55,14 +55,14 @@ Comandi da terminale. Su XAMPP (Windows) usa il prompt dei comandi (**cmd**) nel
  
 ```bash
 # Solo il database
-mysqldump -u root -p gestione_eventi > gestione_eventi.sql
+mysqldump -u root gestione_eventi > gestione_eventi.sql
  
 # Con CREATE DATABASE e USE inclusi (consigliato per ricrearlo su un altro PC)
-mysqldump -u root -p --databases gestione_eventi > gestione_eventi.sql
+mysqldump -u root --databases gestione_eventi > gestione_eventi.sql
  
 # Più database, oppure tutti
 mysqldump -u root --databases db1 db2 > backup.sql
-mysqldump -u root -p --all-databases > backup_completo.sql
+mysqldump -u root --all-databases > backup_completo.sql
  
 # Solo la struttura (senza dati) oppure solo i dati
 mysqldump -u root  --no-data gestione_eventi > struttura.sql
