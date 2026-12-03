@@ -61,23 +61,23 @@ mysqldump -u root -p gestione_eventi > gestione_eventi.sql
 mysqldump -u root -p --databases gestione_eventi > gestione_eventi.sql
  
 # Più database, oppure tutti
-mysqldump -u root -p --databases db1 db2 > backup.sql
+mysqldump -u root --databases db1 db2 > backup.sql
 mysqldump -u root -p --all-databases > backup_completo.sql
  
 # Solo la struttura (senza dati) oppure solo i dati
-mysqldump -u root -p --no-data gestione_eventi > struttura.sql
-mysqldump -u root -p --no-create-info gestione_eventi > dati.sql
+mysqldump -u root  --no-data gestione_eventi > struttura.sql
+mysqldump -u root  --no-create-info gestione_eventi > dati.sql
 ```
  
 ### Import (inserire)
  
 ```bash
 # Il file contiene già CREATE DATABASE (dump con --databases o script della repo)
-mysql -u root -p < gestione_eventi.sql
+mysql -u root < gestione_eventi.sql
  
 # Il file contiene solo le tabelle: prima crea il database, poi importa
-mysql -u root -p -e "CREATE DATABASE gestione_eventi CHARACTER SET utf8mb4"
-mysql -u root -p gestione_eventi < gestione_eventi.sql
+mysql -u root -e "CREATE DATABASE gestione_eventi CHARACTER SET utf8mb4"
+mysql -u root gestione_eventi < gestione_eventi.sql
 ```
  
 Da dentro la console MySQL:
